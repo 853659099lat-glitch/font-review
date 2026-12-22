@@ -19,12 +19,12 @@ iframe {width:100%;border:0;flex:1;min-height:0;display:block}
   nav{display:flex;flex-wrap:wrap;justify-content:center;width:100%;gap:0}
   button{width:16.666%;padding:6px 0;font-size:clamp(11px,3.1vw,13px)}
   button:nth-child(n+7){width:15%}
-  button:nth-last-child(2){width:25%}
+  button:nth-child(9){width:25%}
 }
 @media(max-width:740px){
   nav button:nth-child(n){width:25%}
-  nav button:nth-last-child(2){width:34%}
-  nav button:nth-child(9),nav button:nth-child(10),nav button:last-child{width:22%}
+  nav button:nth-child(9){width:34%}
+  nav button:nth-child(11),nav button:nth-child(10),nav button:last-child{width:22%}
 }
 @media(max-width:560px){
   nav button:nth-child(n){width:17.5%}
@@ -43,7 +43,7 @@ iframe {width:100%;border:0;flex:1;min-height:0;display:block}
 <input type="file" accept=".woff2,.woff,.otf,.ttf" hidden id="localFont">
 <iframe sandbox="allow-same-origin allow-scripts" title="Vocci homepage" id="preview"></iframe>
 <script>
-const names = ['Satoshi','Figtree','SF Pro','Poppins','Instrument Sans','Plus Jakarta Sans','Google Sans Flex','General Sans','ATC Arquette','Lexend Deca','Atkinson Hyperlegible Next','Manrope'];
+const names = ['Figtree','Satoshi','SF Pro','Poppins','Instrument Sans','Plus Jakarta Sans','Google Sans Flex','General Sans','ATC Arquette','Lexend Deca','Atkinson Hyperlegible Next','Manrope'];
 const nav = document.querySelector('nav');
 const frame = document.querySelector('iframe');
 const slug = name => name.replaceAll(' ', '-');
@@ -129,12 +129,15 @@ function select(name) {
   url.searchParams.set('font',slug(name));
   history.replaceState(history.state,'',url);
   document.title=name+' · Vocci';
-  for(const button of nav.children)button.setAttribute('aria-pressed',String(button.textContent===name));
+  for(const button of nav.children)button.setAttribute('aria-pressed',String(button.dataset.font===name));
   apply();
 }
 for(const name of names){
   const button=document.createElement('button');
-  button.textContent=name;
+  button.dataset.font=name;
+  button.textContent=name==='ATC Arquette' ? 'ATC Arquette (Paid)' :
+    name==='Atkinson Hyperlegible Next' ? 'Atkinson' : name;
+  if(name==='Atkinson Hyperlegible Next')button.title=name;
   button.setAttribute('aria-controls','preview');
   button.onclick=()=>select(name);
   nav.append(button);
