@@ -101,15 +101,16 @@ function apply() {
   const refresh = () => win.dispatchEvent(new win.Event('preview-font'));
   refresh();
   doc.fonts.ready.then(()=>{ if(selected===name && frame.contentDocument===doc)refresh(); });
-  if(!['Figtree','Poppins','SF Pro'].includes(name)) return;
-  const primary = name === 'SF Pro' ? /^(?:-apple-system|BlinkMacSystemFont|system-ui)$/i : /^(?:Figtree|Poppins)$/;
+  const atkinson = name === 'Atkinson Hyperlegible Next';
+  if(!atkinson && !['Figtree','Poppins','SF Pro'].includes(name)) return;
+  const primary = atkinson ? /^Atkinson Hyperlegible Next$/ : name === 'SF Pro' ? /^(?:-apple-system|BlinkMacSystemFont|system-ui)$/i : /^(?:Figtree|Poppins)$/;
   const update = () => {
     const targets = [...doc.body.querySelectorAll('*')].filter(el=>
       el.matches('input,textarea,select') || [...el.childNodes].some(t=>t.nodeType===3 && t.textContent.trim()));
     const adjusted = targets.filter(el=>{
       const style = win.getComputedStyle(el);
       return primary.test(style.fontFamily.split(',')[0].replace(/['"]/g,'').trim()) &&
-        parseFloat(style.fontSize)>=20;
+        parseFloat(style.fontSize)>=(atkinson ? 8 : 20);
     });
     const keep = new Set(adjusted);
     doc.querySelectorAll('[data-preview-adjusted]').forEach(el=>{if(!keep.has(el))el.removeAttribute('data-preview-adjusted')});
@@ -165,6 +166,6 @@ nav.onkeydown=e=>{
 select(selected);
 frame.addEventListener('load',apply);
 window.addEventListener('message',event=>{if(event.source===frame.contentWindow && event.data==='preview-ready')apply()});
-frame.src='./preview.html'+location.hash;
+frame.src='./preview.html?v=atkinson300'+location.hash;
 </script>
 </html>
