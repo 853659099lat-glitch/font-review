@@ -25,24 +25,22 @@ iframe {width:100%;border:0;flex:1;min-height:0;display:block}
 @media(max-width:1390px){header{padding:7px}button{padding:8px 2px}}
 @media(max-width:1320px){
   nav{display:flex;flex-wrap:wrap;justify-content:center;width:100%;gap:0}
-  button{width:11.5%;padding:6px 0;font-size:clamp(11px,3.1vw,13px)}
-  button:nth-child(5){width:17%}
-  button:nth-child(6){width:18%}
-  button:nth-child(7){width:19%}
-  button:nth-child(8){width:16%}
-  button:nth-child(9){width:21%}
-  button:nth-child(n+10){width:12.6%}
+  button{width:13%;padding:6px 0;font-size:clamp(11px,3.1vw,13px)}
+  button:nth-child(6){width:17%}
+  button:nth-child(7){width:18%}
+  button:nth-child(8){width:17%}
+  button:nth-child(9){width:14%}
+  button:nth-child(10){width:21%}
+  button:nth-child(n+11){width:12%}
 }
 @media(max-width:740px){
-  nav button:nth-child(n){width:18%}
-  nav button:nth-child(5){width:28%}
-  nav button:nth-child(n+6){width:24%}
-  nav button:nth-child(9){width:28%}
-  nav button:nth-child(n+10){width:20%}
+  nav button:nth-child(n){width:20%}
+  nav button:nth-child(n+6){width:25%}
+  nav button:nth-child(10){width:28%}
+  nav button:nth-child(n+11){width:18%}
 }
 @media(max-width:560px){
-  nav button:nth-child(n){width:17.5%}
-  nav button:nth-child(5){width:30%}
+  nav button:nth-child(n){width:20%}
   nav button:nth-child(n+6){width:33.333%}
   nav button:nth-child(n+9){width:50%}
   nav button:nth-child(n+11){width:25%}
@@ -58,7 +56,7 @@ iframe {width:100%;border:0;flex:1;min-height:0;display:block}
 <input type="file" accept=".woff2,.woff,.otf,.ttf" hidden id="localFont">
 <iframe sandbox="allow-same-origin allow-scripts" title="Vocci homepage" id="preview"></iframe>
 <script>
-const names = ['Figtree','Satoshi','SF Pro','Poppins','Instrument Sans','Plus Jakarta Sans','Google Sans Flex','General Sans','ATC Arquette','Lexend Deca','Atkinson Hyperlegible Next','Manrope','DM Sans','Kripa'];
+const names = ['Figtree','DM Sans','Satoshi','SF Pro','Poppins','Instrument Sans','Plus Jakarta Sans','Google Sans Flex','General Sans','ATC Arquette','Lexend Deca','Atkinson Hyperlegible Next','Manrope','Kripa'];
 const nav = document.querySelector('nav');
 const frame = document.querySelector('iframe');
 const slug = name => name.replaceAll(' ', '-');
